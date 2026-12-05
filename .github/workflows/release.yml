@@ -85,7 +85,7 @@ jobs:
       # installers are built only from the checkout and the locked dependencies, so
       # nothing that runs in CI (which shares cache keys with this job) can affect a release.
       # setup-node would also cache on its own once package.json names npm in packageManager.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           check-latest: true
@@ -194,7 +194,7 @@ jobs:
           echo "version=$pkg" >> "$GITHUB_OUTPUT"
 
       # No caches, as in build-windows.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           check-latest: true
@@ -273,7 +273,7 @@ jobs:
         with:
           ref: ${{ needs.release-please.outputs.tag_name || github.ref }}
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           check-latest: true
